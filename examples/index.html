@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DawnUI 动效对照 · UI Spec for AI</title>
+<style>
+:root{color-scheme:light;--paper:#f6f7fa;--card:#fff;--ink:#171a22;--muted:#566071;--accent:#204acc;--line:#d7dce5;--soft:#eef2fd;--error:#af2440;--rim:#737f91;--mono:ui-monospace,Menlo,monospace;--ease:cubic-bezier(.4,0,.2,1)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#111318;--card:#1b1e25;--ink:#f4f6fb;--muted:#b8c1d2;--accent:#a6c0ff;--line:#3e4350;--soft:#263454;--error:#ffabb4;--rim:#9aa7bb}}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.6 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}header,main,footer{width:min(1080px,90%);margin:auto}header,.row,.bar,.pair,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}header{min-height:76px;border-bottom:1px solid var(--line)}.brand{display:flex;gap:10px;align-items:center;font-size:17px;letter-spacing:-.4px}.brand svg{color:var(--accent)}a{color:var(--accent);text-underline-offset:4px}header a,footer a{font-size:14px;text-decoration:none}header a:hover,footer a:hover{text-decoration:underline}h1,h2,p{margin:0}h1{font-size:clamp(30px,4vw,46px);line-height:1.26;letter-spacing:-.05em;margin:42px 0 10px;font-weight:700}h2{font-size:20px;letter-spacing:-.02em}p,small,.dim{color:var(--muted)}small{font-size:13px}.intro{max-width:48em}.bar{justify-content:start;gap:30px;border-bottom:1px solid var(--line);margin:27px 0 24px}button{color:inherit;font:inherit;cursor:pointer;border:0;background:none;padding:0;min-height:44px;min-width:44px;border-radius:6px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:active{opacity:.8}.bar button{border-radius:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:8px 2px 12px;color:var(--muted);font-weight:550}.bar button[aria-pressed=true]{color:var(--accent);border-color:currentColor}.bar b{font:12px var(--mono);margin-right:7px}button:hover{color:var(--accent)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}.panel>.row{padding:18px 23px;flex-wrap:wrap;gap:8px;font-weight:600}.meta{font:12px/1.5 var(--mono);letter-spacing:.02em;color:var(--muted)}.source{background:#121212;color:#fafafa;border-color:#161616}.source .meta,.source p,.source .dim{color:#c4c8ce}.stage{padding:0 7% 14px;flex:1;min-height:300px;width:100%;display:grid;align-items:center}.source .stage{padding:0 0 14px}.stage>section{min-width:0}.source iframe{width:100%;height:310px;border:0;display:block;color-scheme:light}.base{padding:0 10%}.base .row{padding-block:15px;border-bottom:1px solid #444}.base button{color:#fff;border:1px solid #999;padding:0 12px}.base small{color:#bec4ce}.status{margin:18px 0 4px;min-height:24px;font-size:14px}.hint{font-size:14px;margin-top:5px}.trigger{margin-top:20px;padding:18px 0;border-block:1px solid var(--line)}.track{display:flex;align-items:center;padding:0 2px}.track span{display:block;width:52px;height:30px;border-radius:20px;padding:4px;background:var(--rim);transition:background 160ms var(--ease)}.track span::after{content:'';display:block;background:var(--card);width:22px;height:22px;border-radius:50%;transition:transform 200ms var(--ease)}.track[aria-checked=true] span{background:var(--accent)}.track[aria-checked=true] span::after{transform:translateX(22px)}.action{font-size:14px;font-weight:550;color:var(--accent);padding:0 12px;background:var(--soft)}.action[aria-pressed=true]{outline:1px solid currentColor}.bad{color:var(--error)}[hidden]{display:none!important}.actions{display:flex;gap:12px;flex-wrap:wrap}.amount{display:flex;align-items:center;justify-content:space-between;margin:22px 0 12px;background:var(--paper);padding:12px;border-radius:12px}.amount button{font-size:24px;background:var(--card);border:1px solid var(--rim);line-height:1;touch-action:none;user-select:none;-webkit-user-select:none}.amount button[aria-disabled=true]{opacity:.45;cursor:default}output{font:600 36px/1.35 var(--mono)}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px;margin-top:10px}td,th{padding:8px 0;text-align:left;border-bottom:1px solid var(--line)}th{font-weight:500;color:var(--muted);padding:0}td:last-child,th:last-child{text-align:right}th button{color:var(--accent)}.notes{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;margin:28px 0 34px}.notes h2{margin:0 0 7px;font-size:16px}.notes p{font-size:14px}.notes .meta{color:var(--accent);margin-top:8px}footer{border-top:1px solid var(--line);padding:18px 0 30px;flex-wrap:wrap}details{font-size:13px;max-width:100%;color:var(--muted)}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}#leftname{font-weight:500}.source .stage p{font-size:14px}.count{font:24px/1.4 var(--mono);min-width:50px;text-align:center}.badge{font:12px var(--mono);color:var(--accent)}
+@media(max-width:760px){header{min-height:64px}.brand{font-size:15px}h1{margin-top:28px}.bar{gap:8px;justify-content:space-between;margin:21px 0 16px}.bar button{font-size:14px}.bar b{display:none}.grid,.notes{grid-template-columns:1fr;gap:16px}.stage{min-height:270px}.source iframe{height:274px}.panel>.row{padding:16px 18px}.grid .panel{border-radius:12px}.notes{margin:22px 0}.row{gap:8px}.meta{font-size:11px}header a{font-size:13px}.intro{font-size:14px}.source .stage{min-height:180px}footer{align-items:start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header><strong class="brand"><svg aria-hidden="true" width="29" height="25" viewBox="0 0 29 25" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M2 22L12 3M10 22L20 3M18 22L27 5"/></svg>UI Spec for AI</strong><a id="source" href="https://github.com/csuyincs-creator/dawnui">查看源组件 ↗</a></header>
+<main>
+<h1>DawnUI 动效对照</h1>
+<p class="intro" id="intro">对比基础交互与规范版，试试保存失败、连续排序和长按到达上限。</p>
+<nav class="bar" aria-label="选择交互示例"><button aria-pressed="true"><b>01</b>通知开关</button><button aria-pressed="false"><b>02</b>订单排序</button><button aria-pressed="false"><b>03</b>数量步进</button></nav>
+<div class="grid">
+<section class="panel source" aria-label="参考交互"><div class="row"><span id="leftname">基础版</span><span class="meta" id="reference"></span></div><div id="left" class="stage"></div></section>
+<section class="panel" aria-label="规范版"><div class="row"><span>规范版</span><span class="badge" id="rules"></span></div><div class="stage">
+<section id="notify"><h2>消息通知</h2><p class="hint">订单发货后，接收一条邮件提醒。</p><div class="row trigger"><strong>发货提醒</strong><button id="switch" class="track" aria-label="发货提醒" role="switch" aria-checked="false" aria-describedby="saved"><span></span></button></div><p id="saved" role="status" class="status">已关闭</p><div class="actions"><button id="fail" class="action" aria-pressed="false">模拟下次保存失败</button><button id="retry" class="action" hidden>重新保存</button></div></section>
+<section id="orders" hidden><h2>最近订单</h2><table aria-label="最近三笔订单"><thead><tr><th scope="col">订单号</th><th scope="col" id="sortcol" aria-sort="none"><button id="sort">金额（元）<span aria-hidden="true" id="arrow">↕</span></button></th></tr></thead><tbody><tr><td>SO-1038</td><td>268.00</td></tr><tr><td>SO-1037</td><td>85.00</td></tr><tr><td>SO-1036</td><td>490.00</td></tr></tbody></table><p id="sorted" role="status" class="status">按下单时间排列</p></section>
+<section id="quantity" hidden><h2>购买数量</h2><p class="hint">每单限购 12 件，长按可连续调整。</p><div class="amount"><button aria-label="减少数量" id="minus">−</button><output aria-label="当前数量" id="value">3</output><button aria-label="增加数量" id="plus">+</button></div><p id="limit" class="status" role="status">还可添加 9 件</p></section>
+</div></section></div>
+<div class="notes"><section><h2>保留的行为</h2><p id="behavior"></p></section><section><h2>动手验证</h2><p id="test"></p></section></div>
+</main><footer><small id="note">基础版与规范版均为独立实现，操作仅影响本页。</small><!-- attribution --><a href="https://github.com/csuyincs-creator/dawnui/blob/main/LICENSE.md">DawnUI 许可 ↗</a></footer>
+<script>
+'use strict';
+const originals=/* upstream */ null;
+const samples=/* data */ [
+  {
+    "id": "07·29",
+    "name": "Optimistic Switch",
+    "file": "29-optimistic-switch.js",
+    "task": "通知开关",
+    "rules": "CP-21 / MO-11 / MO-26",
+    "behavior": "立即切换，连续输入以最后意图为准；失败回到已确认值并允许重试。",
+    "test": "保存中反向；断网后重试。减弱时轨道直接切换，状态文字保留。",
+    "link": "https://github.com/csuyincs-creator/dawnui/blob/adbee9041d7f74d7f44da250656eef1cdcaa86be/lib/set-07/29-optimistic-switch.js"
+  },
+  {
+    "id": "07·12",
+    "name": "Sort Header",
+    "file": "12-sort-header.js",
+    "task": "订单排序",
+    "rules": "CP-26 / MO-23 / A-03",
+    "behavior": "按稳定行标识跟踪位置，更新真实行序；表头保留焦点与 aria-sort。",
+    "test": "键盘连续排序，核对首行和方向；减弱时直接重排，方向仍可读。",
+    "link": "https://github.com/csuyincs-creator/dawnui/blob/adbee9041d7f74d7f44da250656eef1cdcaa86be/lib/set-07/12-sort-header.js"
+  },
+  {
+    "id": "07·25",
+    "name": "Detent Stepper",
+    "file": "25-detent-stepper.js",
+    "task": "数量步进",
+    "rules": "CP-04 / MO-33 / MO-28",
+    "behavior": "单击一步，长按可加速；松手、失焦、取消和触达边界立即停止。",
+    "test": "长按到上限，反向一步，用键盘再加；减弱时数字直接更新。",
+    "link": "https://github.com/csuyincs-creator/dawnui/blob/adbee9041d7f74d7f44da250656eef1cdcaa86be/lib/set-07/25-detent-stepper.js"
+  }
+] /* end data */;
+const el=id=>document.getElementById(id);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const tabs=Array.from(document.querySelectorAll('.bar button'));
+if(originals){
+  el('leftname').textContent='DawnUI 原组件';
+  el('intro').textContent='操作 DawnUI 原组件，再试试规范版的失败回滚、键盘排序和长按停止。';
+  el('note').textContent='上游组件已关闭自动演示。规范版为独立实现，使用模拟数据。';
+}
+function baseline(index){
+  const box=document.createElement('div');box.className='base';
+  const layouts=['<div class="row">发货提醒<button>已关闭</button></div><p class="status">仅切换本地状态</p>','<div class="row">最近订单<button>按金额排序</button></div><p class="status">268.00　85.00　490.00</p>','<div class="row"><button aria-label="基础版减少">−</button><span class="count">3</span><button aria-label="基础版增加">+</button></div><p class="status">每次点击调整 1 件</p>'];
+  box.innerHTML=layouts[index];let flipped=false;
+  box.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
+    flipped=!flipped;
+    if(index===0)btn.textContent=flipped?'已开启':'已关闭';
+    if(index===1)box.querySelector('p').textContent=flipped?'85.00　268.00　490.00':'490.00　268.00　85.00';
+    if(index===2){const n=box.querySelector('span');n.textContent=Math.max(1,Math.min(12,Number(n.textContent)+(i?1:-1)))}
+  });return box;
+}
+function select(index){
+  stop();
+  const item=samples[index];
+  for(const key of ['behavior','test','rules'])el(key).textContent=item[key];
+  el('reference').textContent=item.name;el('source').href=item.link;
+  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+  ['notify','orders','quantity'].forEach((id,i)=>el(id).hidden=i!==index);
+  if(originals){const frame=document.createElement('iframe');frame.title='DawnUI '+item.name;frame.setAttribute('sandbox','allow-scripts');frame.srcdoc=originals[index];el('left').replaceChildren(frame)}
+  else el('left').replaceChildren(baseline(index));
+}
+// 仅此示例使用本地计时器模拟保存，连续输入合并成最后一个意图。
+let committed=false,desired=false,failedTarget=false,saveTimer;
+const toggle=el('switch'),fail=el('fail'),retry=el('retry'),saved=el('saved');
+function paint(value){toggle.setAttribute('aria-checked',String(value));return value?'已开启':'已关闭'}
+function arm(value){fail.setAttribute('aria-pressed',String(value));fail.textContent=value?'已设置失败，点击取消':'模拟下次保存失败'}
+fail.onclick=()=>arm(fail.getAttribute('aria-pressed')!=='true');
+function save(value){
+  clearTimeout(saveTimer);desired=value;paint(value);saved.classList.remove('bad');retry.hidden=true;
+  if(desired===committed){saved.textContent=paint(committed)+'，已取消变更';return}
+  saved.textContent='正在保存…';
+  saveTimer=setTimeout(()=>{
+    if(fail.getAttribute('aria-pressed')==='true'){
+      arm(false);failedTarget=desired;desired=committed;paint(committed);saved.textContent='保存失败，已恢复为'+(committed?'开启':'关闭')+'。请重新保存。';saved.classList.add('bad');retry.hidden=false;
+    }else{committed=desired;saved.textContent=paint(committed)+'，已保存'}
+  },520);
+}
+toggle.onclick=()=>save(!desired);retry.onclick=()=>{toggle.focus();save(failedTarget)};
+let ascending=false;
+function animate(node,frames,duration){
+  if(!reduced.matches)node.animate(frames,{duration,easing:'cubic-bezier(.4,0,.2,1)'});
+}
+reduced.addEventListener('change',()=>document.getAnimations().forEach(a=>a.cancel()));
+el('sort').onclick=()=>{
+  const body=document.querySelector('#orders tbody'),rows=Array.from(body.rows);
+  const previous=new Map(rows.map(r=>[r,r.getBoundingClientRect().top]));
+  rows.forEach(r=>r.getAnimations().forEach(a=>a.cancel()));ascending=!ascending;
+  rows.sort((a,b)=>(Number(a.cells[1].textContent)-Number(b.cells[1].textContent))*(ascending?1:-1));
+  body.append(...rows);
+  for(const row of rows){const dy=previous.get(row)-row.getBoundingClientRect().top;if(dy)animate(row,[{transform:`translateY(${dy}px)`},{transform:'translateY(0)'}],210)}
+  el('sortcol').setAttribute('aria-sort',ascending?'ascending':'descending');el('arrow').textContent=ascending?'↑':'↓';el('sorted').textContent=ascending?'金额从低到高':'金额从高到低';
+};
+let count=3,repeat,held=false,activeButton=null;
+function stop(){clearTimeout(repeat);activeButton=null}
+function step(delta){
+  const next=Math.max(1,Math.min(12,count+delta));
+  if(next===count){stop();return false}
+  count=next;const value=el('value');value.textContent=count;value.getAnimations().forEach(a=>a.cancel());
+  animate(value,[{transform:`translateY(${delta*5}px)`,opacity:.65},{transform:'translateY(0)',opacity:1}],140);
+  el('minus').setAttribute('aria-disabled',String(count===1));el('plus').setAttribute('aria-disabled',String(count===12));
+  el('limit').textContent=count===12?'已达到上限 12 件':count===1?'至少购买 1 件':`还可添加 ${12-count} 件`;
+  return count>1&&count<12;
+}
+for(const [id,delta] of [['minus',-1],['plus',1]]){
+  const button=el(id);
+  button.onpointerdown=e=>{
+    if(e.button!==0||!e.isPrimary)return;
+    stop();activeButton=button;held=false;button.setPointerCapture(e.pointerId);let delay=180;
+    function run(){held=true;if(step(delta))repeat=setTimeout(run,delay=Math.max(70,delay-20))}
+    repeat=setTimeout(run,380);
+  };
+  button.onclick=e=>{if(!held||e.detail===0)step(delta);held=false};
+  for(const event of ['pointerup','pointercancel','lostpointercapture','blur'])button.addEventListener(event,()=>{if(activeButton===button)stop()});
+}
+window.addEventListener('blur',stop);document.addEventListener('visibilitychange',stop);
+tabs.forEach((b,i)=>b.onclick=()=>select(i));select(0);
+</script></body></html>

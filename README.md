@@ -1,110 +1,59 @@
 # UI Spec for AI
 
-**给 AI 写前端的 UI/UE 规范与动效知识库。**
+**让 AI 生成的界面经得起实际操作。** 在需求中写明用户要完成的动作，按条款选择组件和动效，用可复现的步骤验收。
 
-把设计规范写成模型能执行、人能验收的条款：191 条带编号的规则、41 项交付验收，覆盖设计令牌（含完整暗色模式）、布局（三断点）、组件、动效、无障碍与文案。
+<!-- stats -->191 条编号规则 · 41 项验收 · 3 个 DawnUI 交互示例<!-- end -->
 
-[规范正文](./spec.md) · [快速开始](#快速开始) · [三种用法](#三种用法) · [文档地图](#文档地图)
+[精简版](spec-lite.md) · [完整规范](spec.md) · [示例源码](examples/index.html) · [DawnUI 接入](integrations/dawnui/README.md) · [生成技能](skills/ui-generate/SKILL.md) · [审查技能](skills/ui-review/SKILL.md)
 
-> English: A Chinese-first, executable UI/UX and motion specification for AI-generated frontends. 191 numbered clauses, 41 acceptance checks, complete dark-mode tokens, 3-breakpoint layout rules, and 4 prompt templates. English translations and clause-level discussions welcome.
+## 先试一次失败回滚
 
----
+下载项目，双击打开 `examples/index.html`。先点「模拟下次保存失败」，再打开发货提醒。开关应先响应，再恢复为关闭；点「重新保存」后应保留开启。切到另外两个示例，可以用键盘排序、按住加号直到限购上限。
 
-## 为什么需要它
+![通知开关的基础版与规范版](examples/switch.png)
 
-AI 能在几十秒内生成一个页面，但默认输出往往长得很像：紫蓝渐变、emoji 图标、每张卡片都是大圆角大阴影、只做 happy path、全站共用一条缓动曲线。
-
-设计规范通常写成散文，模型抓不住重点，评审也没法逐条对照。
-
-这个仓库把规范重写成 191 条带编号的条款。条款区分「必须」与「建议」，并给出可验证的数值：按钮高度 40、正文对比度 ≥ 4.5:1、常规过渡 ≤ 500ms。模型可以按条款生成，人也可以按条款验收。
-
-## 它是什么，不是什么
-
-| 它是 | 它不是 |
-|---|---|
-| 一份可执行的 UI/UX 规范 | 组件库或前端框架 |
-| 196 条可引用的条款 + 41 项验收 | 设计灵感合集 |
-| 4 个可直接复制的提示词模板 | 某个产品的设计系统 |
-| 与模型、工具无关的纯文档 | 绑定特定 AI 工具的插件 |
-| 完整的暗色模式令牌集 | — |
-
-## 快速开始
-
-**最简单的用法，三步，不需要安装任何东西：**
-
-**1. 拿到规范**
-
-下载 [spec.md](./spec.md)，或直接在 AI 对话中上传。
-
-**2. 上传并描述需求**
-
-```text
-（上传 spec.md）
-帮我生成「订单列表页」，移动端，主色用 #2563eb。
-```
-
-AI 会自动按规范生成代码，并完成 §8 全部 41 项验收，无需额外 prompt。
-
-**3. 评审**
-
-把生成结果和规范一起发回给模型：
-
-```text
-按 spec.md §8 逐条评审上面的页面。每个问题给出条款 ID、代码位置和具体改法，最后按 P0/P1/P2 排序。
-```
-
-## 三种用法
-
-### 生成新页面
-
-上传 spec.md，直接描述需求即可。如需精细控制，使用 §9.1 的整页生成模板，它已经把令牌清单、布局说明、组件清单、动效清单、代码要求和验收步骤全部写进了 prompt。
-
-### 审查或改造已有页面
-
-使用 §9.3 的存量改造模板。顺序是：先诊断（对照 §7 反模式清单与 §8 验收清单）→ 令牌对齐 → 状态补齐 → 动效收敛，不重做视觉概念。
-
-### 作为 agent 的项目规则
-
-把 §9.5 的三行规则放进 `AGENTS.md`、`CLAUDE.md` 或 `.cursor/rules/`。整个文件约 55KB，按任务只喂相关章节更省上下文：
-
-| 任务 | 只读这些章节 |
-|---|---|
-| 生成新页面 | §1.6、§3、§8 |
-| 实现动效 | §4、§8.4 |
-| 评审 / 改造 | §7、§8、§9.3 |
-| 移动端专项 | §1.5、§2.2、§7（AP-19~21）|
-
-## 文档地图
-
-| 章节 | 内容 | 条款 |
+| 任务 | DawnUI 参考 | 规范版的验收动作 |
 |---|---|---|
-| §1 设计令牌 | 颜色（含完整暗色映射）、字号、4pt 间距、圆角/阴影/层级、三断点、CSS 变量 | T-01~T-30 |
-| §2 布局规范 | 网页与移动端骨架、三断点响应式、禁止做法 | L-01~L-22 |
-| §3 组件规范 | 按钮、表单、选择、列表、卡片、弹窗、提示、导航、三态、图标、图表 | CP-01~CP-65 |
-| §4 动效规范 | 四条原则、参数基线、18 个场景标准动效（含展开/数字/拖拽）、实现约束、降级、禁止清单 | MO-01~MO-35 |
-| §5 交互与可访问性 | 对比度、焦点、键盘、语义结构、表单、缩放 | A-01~A-10 |
-| §6 内容与文案 | 按钮、错误、字数上限、数字与单位 | TX-01~TX-08 |
-| §7 「AI 味」反模式 | 21 条生成前必扫的检查（含移动端专项 3 条） | AP-01~AP-21 |
-| §8 交付验收 | 41 项检查，分 7 组 | CHK-01~CHK-41 |
-| §9 提示词模板 | 整页、单组件、存量改造、设计评审 | 4 个 |
+| 通知开关 | Optimistic Switch | 保存期间反向操作，核对最后意图与回滚（CP-21、MO-26） |
+| [订单排序](examples/sort.png) | Sort Header | 连按两次表头，核对焦点、实际行序和方向（CP-26、A-03） |
+| [数量步进](examples/stepper.png) | Detent Stepper | 长按加速，松手或失焦停止，达到上限后反向一步（MO-33、MO-28） |
 
-## 怎么引用条款
+以上对照由本项目编写，使用模拟数据。若要直接操作 DawnUI 上游实现，按[接入说明](integrations/dawnui/README.md)生成本地原组件对照页。上游采用非商业许可，商业复用须先获得作者许可。
 
-编号是稳定接口：`T-14` 指字号档位，`CP-16` 指提交失败的处理，`CHK-29` 指动效可打断。Issue、PR 和代码注释里可以直接引用编号，不必贴原文。
+## 直接给 AI 使用
 
-前缀含义：`T` 令牌 · `L` 布局 · `CP` 组件 · `MO` 动效 · `A` 无障碍 · `TX` 文案 · `AP` 反模式 · `CHK` 验收。
+上传 [spec-lite.md](spec-lite.md) 用于日常生成，或上传 [spec.md](spec.md) 获取完整令牌、组件状态和动效规则。无需安装依赖。示例请求：
 
-条款冲突时按 §1.1 的优先级处理：你给的品牌色或风格 > 默认色板；语义色和对比度不可覆盖。
+> 沿用现有主题实现订单页。用 §4.7 的 Sort Header 作为交互参考，点击金额列后保留焦点；开启减弱动态效果时直接重排。说明哪些来自上游、哪些独立实现，按 CHK-06、CHK-29、CHK-30、CHK-33 给出操作证据。未运行的项目标「尚未验证」。
 
-## 定制品牌色
+**MUST** 保护关键路径、可访问性与错误恢复。**SHOULD** 可说明理由后调整。**PRESET** 随场景替换：[数据后台](presets/dashboard.md)、[移动任务](presets/mobile.md)、[长文](presets/editorial.md)、[品牌官网](presets/landing-page.md)。已有项目的设计系统优先于默认预设。
 
-只改 §1.6 `:root` 里的四行：
+## 在项目中使用技能
 
-```css
---brand-50:  #eaf6fe; /* 同色相浅底 */
---brand-500: #33acfb; /* 主色 */
---brand-600: #199be8; /* hover，约深 8% */
---brand-700: #1487cc; /* active，约深 16% */
+将需要的整个技能目录（包含 references/）复制到目标项目的 `.agents/skills/` 下，保留目录名。两者可独立使用。只需文档的项目可以直接把规范放进仓库，用 [§9 提示词](core/prompts.md) 引用。
+
+- `$ui-generate 按现有组件库实现通知设置，按 DawnUI 的 Optimistic Switch 处理异步失败。`
+- `$ui-review 评审订单页，优先复现键盘焦点丢失和减弱动态效果下的排序问题。`
+
+## 修改与验证
+
+编辑 [core](core/)、[presets](presets/) 和 [DawnUI 映射](integrations/dawnui/components.json)。完整规范、精简版、技能参考、示例中的映射和本页数量由构建脚本同步。使用 Node.js 20+：
+
+```sh
+npm run build
+npm run check
 ```
 
-暗色模式的 `--brand-*` 在 `@media (prefers-color-scheme: dark)` 覆盖块里单独设置，保持色相、降饱和、抬明度。不要在组件里写死色值；状态色（成功/警告/错误/提示）不随品牌换。
+以上两项无需安装依赖。浏览器验证另需：
+
+```sh
+npm ci
+npx playwright install chromium
+npm test
+```
+
+若已有 Chrome，可跳过安装 Chromium，在 macOS/Linux 运行 `UI_BROWSER=chrome npm test`。添加 `UI_SCREENSHOTS=1` 可刷新三张示例截图。脚本检查 320、375、768、1440px 的页面宽度，浅色与暗色、常规与减弱动效，并在 375 和 1440px 对基础版和规范版运行 axe-core。若存在本地上游对照页，还会检查原组件操作。运行结果见 `.local/report.json`。
+
+静态颜色计算只覆盖列出的令牌组合。浏览器检查只覆盖示例，人工判断项见报告的 incomplete。完整评审仍需按照[验收清单](core/acceptance.md)区分「已验证通过、静态检查通过、未通过、不适用、尚未验证」。
+
+English: A Chinese-first UI specification for coding agents, with auditable interaction rules, optional DawnUI references and runnable examples.

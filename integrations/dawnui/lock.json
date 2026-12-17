@@ -1,0 +1,13 @@
+{
+  "commit": "adbee9041d7f74d7f44da250656eef1cdcaa86be",
+  "files": {
+    "LICENSE.md": "4bb4e395f61f4bf8871259e79ce25596a7bb89ace6c616e260d2e32bbf2d565d",
+    "lib/base.css": "d76914c6f16a401e92c1cd1778f4fce0b2ef3027cfac92fde561cb9854fc8eed",
+    "lib/core.js": "63c7186f9c09ea932579b68188f1ae18115a9ee24419b92cbffe1fde4d806d4b",
+    "lib/set-07/12-sort-header.js": "fdc22b1f6f7a901779f30dcb851a3a107d3462a2dfdbe6e42ab2241d1090e94e",
+    "lib/set-07/25-detent-stepper.js": "8e50c6934d8f697bff1812570d5f15077806f505e78bcd4e6f6e6fa8e58889d7",
+    "lib/set-07/29-optimistic-switch.js": "a5e56232df4a88506dfd08dd12fa52fc80c998723055b3565ee89c2795bf529f",
+    "lib/set-07/kit.css": "3b32f3f2c57140101edba5dcf7d6bc22e264b3cc7357c46cb714b16fa8131557",
+    "lib/set-07/kit.js": "9956ed6bb5a4d3d4514ae0cf8830d99427e8b91ed6f18124672d7aaee82a4fa4"
+  }
+}
