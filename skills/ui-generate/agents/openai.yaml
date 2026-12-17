@@ -1,0 +1,4 @@
+interface:
+  display_name: "按场景生成界面"
+  short_description: "沿用项目的设计系统，按场景补齐交互、异常状态与验收证据"
+  default_prompt: "用 $ui-generate 实现一个移动端订单列表，覆盖搜索无结果和加载失败。"

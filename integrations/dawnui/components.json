@@ -1,0 +1,29 @@
+[
+  {
+    "id": "07·29",
+    "name": "Optimistic Switch",
+    "file": "29-optimistic-switch.js",
+    "task": "通知开关",
+    "rules": "CP-21 / MO-11 / MO-26",
+    "behavior": "立即切换，连续输入以最后意图为准；失败回到已确认值并允许重试。",
+    "test": "保存中反向；断网后重试。减弱时轨道直接切换，状态文字保留。"
+  },
+  {
+    "id": "07·12",
+    "name": "Sort Header",
+    "file": "12-sort-header.js",
+    "task": "订单排序",
+    "rules": "CP-26 / MO-23 / A-03",
+    "behavior": "按稳定行标识跟踪位置，更新真实行序；表头保留焦点与 aria-sort。",
+    "test": "键盘连续排序，核对首行和方向；减弱时直接重排，方向仍可读。"
+  },
+  {
+    "id": "07·25",
+    "name": "Detent Stepper",
+    "file": "25-detent-stepper.js",
+    "task": "数量步进",
+    "rules": "CP-04 / MO-33 / MO-28",
+    "behavior": "单击一步，长按可加速；松手、失焦、取消和触达边界立即停止。",
+    "test": "长按到上限，反向一步，用键盘再加；减弱时数字直接更新。"
+  }
+]
